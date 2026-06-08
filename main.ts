@@ -34,10 +34,15 @@ radio.onReceivedNumber(function (receivedNumber) {
 })
 radio.onReceivedValue(function (name, value) {
     if (name == "richtung") {
+        if (value == 1) {
+            basic.setLedColor(0x00ff00)
+        } else {
+            basic.setLedColor(0xff0000)
+        }
         richtung = value
     }
     if (name == "hupen") {
-        music.play(music.builtinPlayableSoundEffect(soundExpression.giggle), music.PlaybackMode.UntilDone)
+        music.play(music.builtinPlayableSoundEffect(soundExpression.giggle), music.PlaybackMode.InBackground)
     }
 })
 let richtung = 0
